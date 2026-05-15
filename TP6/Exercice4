@@ -1,0 +1,38 @@
+import java.util.HashMap;
+
+public class Exercice4 {
+    public static void main(String[] args) {
+
+        HashMap<String, Double> notes = new HashMap<>();
+
+        // Ajouter des étudiants
+        notes.put("Ali", 14.5);
+        notes.put("Sara", 17.0);
+        notes.put("Amine", 12.5);
+
+        // Afficher les notes
+        System.out.println("Liste des notes :");
+        for (String nom : notes.keySet()) {
+            System.out.println(nom + " : " + notes.get(nom));
+        }
+
+        // Rechercher une note
+        System.out.println("\nNote de Sara : " + notes.get("Sara"));
+
+        // Modifier une note
+        notes.put("Ali", 16.0);
+
+        // Supprimer un étudiant
+        notes.remove("Amine");
+
+        // Moyenne générale
+        double somme = 0;
+        for (double note : notes.values()) {
+            somme += note;
+        }
+
+        double moyenne = somme / notes.size();
+
+        System.out.println("\nMoyenne générale : " + moyenne);
+    }
+}

@@ -1,0 +1,23 @@
+import java.util.TreeMap;
+
+public class Exercice5 {
+    public static void main(String[] args) {
+
+        TreeMap<Integer, String> classement = new TreeMap<>();
+
+        
+        classement.put(101, "Ali");
+        classement.put(95, "Sara");
+        classement.put(120, "Amine");
+        classement.put(110, "Lina");
+
+        System.out.println("Classement :");
+        System.out.println(classement);
+
+        System.out.println("\nPremier : " + classement.firstEntry());
+        System.out.println("Dernier : " + classement.lastEntry());
+
+        System.out.println("\nÉtudiants numéro > 100 :");
+        System.out.println(classement.tailMap(101));
+    }
+}

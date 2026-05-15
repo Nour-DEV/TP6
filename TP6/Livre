@@ -1,0 +1,69 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+
+class Livre {
+    String isbn;
+    String titre;
+    String auteur;
+    int annee;
+
+    public Livre(String isbn, String titre, String auteur, int annee) {
+        this.isbn = isbn;
+        this.titre = titre;
+        this.auteur = auteur;
+        this.annee = annee;
+    }
+
+    @Override
+    public String toString() {
+        return isbn + " | " + titre + " | " + auteur + " | " + annee;
+    }
+}
+
+public class Bibliotheque {
+    public static void main(String[] args) {
+
+        ArrayList<Livre> livres = new ArrayList<>();
+        HashSet<String> categories = new HashSet<>();
+        HashMap<String, String> emprunts = new HashMap<>();
+
+        livres.add(new Livre("001", "Java Basics", "Ali", 2020));
+        livres.add(new Livre("002", "Python Guide", "Sara", 2021));
+        livres.add(new Livre("003", "Networks", "Amine", 2019));
+
+
+        categories.add("Programmation");
+        categories.add("Réseaux");
+        categories.add("Base de données");
+
+        emprunts.put("Youssef", "Java Basics");
+        emprunts.put("Lina", "Python Guide");
+
+        System.out.println("Liste des livres :");
+        for (Livre l : livres) {
+            System.out.println(l);
+        }
+
+        String recherche = "Python Guide";
+        System.out.println("\nRecherche :");
+        for (Livre l : livres) {
+            if (l.titre.equalsIgnoreCase(recherche)) {
+                System.out.println(l);
+            }
+        }
+
+        livres.removeIf(l -> l.isbn.equals("003"));
+
+        System.out.println("\nLivres disponibles :");
+        for (Livre l : livres) {
+            System.out.println(l);
+        }
+
+        // Rapport final
+        System.out.println("\n=== Rapport Final ===");
+        System.out.println("Nombre de livres : " + livres.size());
+        System.out.println("Catégories : " + categories);
+        System.out.println("Emprunts : " + emprunts);
+    }
+}

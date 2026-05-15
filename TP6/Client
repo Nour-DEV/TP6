@@ -1,0 +1,41 @@
+import java.util.LinkedList;
+
+class Client {
+    int numero;
+    String nom;
+
+    public Client(int numero, String nom) {
+        this.numero = numero;
+        this.nom = nom;
+    }
+
+    @Override
+    public String toString() {
+        return numero + " - " + nom;
+    }
+}
+
+public class Exercice2 {
+    public static void main(String[] args) {
+
+        LinkedList<Client> file = new LinkedList<>();
+
+        file.add(new Client(1, "Ali"));
+        file.add(new Client(2, "Sara"));
+        file.add(new Client(3, "Amine"));
+
+        System.out.println("File d'attente :");
+        System.out.println(file);
+
+    
+        Client servi = file.poll();
+        System.out.println("\nClient servi : " + servi);
+
+
+        file.add(new Client(4, "Lina"));
+        System.out.println("\nClient en tête : " + file.peek());
+
+        System.out.println("\nNouvelle file :");
+        System.out.println(file);
+    }
+}
